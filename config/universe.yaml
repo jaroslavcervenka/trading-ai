@@ -1,0 +1,208 @@
+# Výchozí seznam titulů.
+#
+# STAV: návrh, označení NEJSOU ověřená proti zdrojům dat ani brokerovi.
+# Krok E fáze 0 musí každé označení ověřit stažením dat, krok H dostupnost
+# u brokera. Tituly, které neprojdou, zapsat do docs/STAV.md a rozhodnout
+# o náhradě. Složení indexů se mění, seznam jednou ročně projít.
+#
+# role:
+#   alpha   akcie, které model řadí a ze kterých skládá portfolio
+#   commodity  burzovní produkty na komodity, obchodovatelné
+#   core    pasivní jádro, systém do něj nezasahuje
+#   signal  jen jako vstup pro signály, neobchoduje se
+#
+# symbol = označení u Yahoo Finance. Označení u dalších zdrojů a u brokera
+# se doplní do databáze. price_unit GBp = cena v pencích, ne v librách.
+
+version: 1
+
+us_equities:
+  role: alpha
+  currency: USD
+  items:
+    # technologie
+    - {symbol: AAPL, name: Apple, sector: technology}
+    - {symbol: MSFT, name: Microsoft, sector: technology}
+    - {symbol: NVDA, name: Nvidia, sector: technology}
+    - {symbol: AVGO, name: Broadcom, sector: technology}
+    - {symbol: ORCL, name: Oracle, sector: technology}
+    - {symbol: CRM, name: Salesforce, sector: technology}
+    - {symbol: ADBE, name: Adobe, sector: technology}
+    - {symbol: CSCO, name: Cisco Systems, sector: technology}
+    - {symbol: AMD, name: Advanced Micro Devices, sector: technology}
+    - {symbol: INTC, name: Intel, sector: technology}
+    - {symbol: QCOM, name: Qualcomm, sector: technology}
+    - {symbol: TXN, name: Texas Instruments, sector: technology}
+    - {symbol: IBM, name: IBM, sector: technology}
+    - {symbol: ACN, name: Accenture, sector: technology}
+    # komunikace
+    - {symbol: GOOGL, name: Alphabet, sector: communication}
+    - {symbol: META, name: Meta Platforms, sector: communication}
+    - {symbol: NFLX, name: Netflix, sector: communication}
+    - {symbol: DIS, name: Walt Disney, sector: communication}
+    - {symbol: CMCSA, name: Comcast, sector: communication}
+    - {symbol: VZ, name: Verizon, sector: communication}
+    - {symbol: T, name: AT&T, sector: communication}
+    - {symbol: TMUS, name: T-Mobile US, sector: communication}
+    # zbytná spotřeba
+    - {symbol: AMZN, name: Amazon, sector: consumer_discretionary}
+    - {symbol: TSLA, name: Tesla, sector: consumer_discretionary}
+    - {symbol: HD, name: Home Depot, sector: consumer_discretionary}
+    - {symbol: MCD, name: McDonald's, sector: consumer_discretionary}
+    - {symbol: NKE, name: Nike, sector: consumer_discretionary}
+    - {symbol: LOW, name: Lowe's, sector: consumer_discretionary}
+    - {symbol: SBUX, name: Starbucks, sector: consumer_discretionary}
+    - {symbol: BKNG, name: Booking Holdings, sector: consumer_discretionary}
+    # nezbytná spotřeba
+    - {symbol: PG, name: Procter & Gamble, sector: consumer_staples}
+    - {symbol: KO, name: Coca-Cola, sector: consumer_staples}
+    - {symbol: PEP, name: PepsiCo, sector: consumer_staples}
+    - {symbol: WMT, name: Walmart, sector: consumer_staples}
+    - {symbol: COST, name: Costco, sector: consumer_staples}
+    - {symbol: PM, name: Philip Morris International, sector: consumer_staples}
+    - {symbol: MO, name: Altria, sector: consumer_staples}
+    - {symbol: MDLZ, name: Mondelez, sector: consumer_staples}
+    - {symbol: CL, name: Colgate-Palmolive, sector: consumer_staples}
+    # zdravotnictví
+    - {symbol: LLY, name: Eli Lilly, sector: healthcare}
+    - {symbol: UNH, name: UnitedHealth, sector: healthcare}
+    - {symbol: JNJ, name: Johnson & Johnson, sector: healthcare}
+    - {symbol: MRK, name: Merck & Co., sector: healthcare}
+    - {symbol: ABBV, name: AbbVie, sector: healthcare}
+    - {symbol: PFE, name: Pfizer, sector: healthcare}
+    - {symbol: TMO, name: Thermo Fisher Scientific, sector: healthcare}
+    - {symbol: ABT, name: Abbott Laboratories, sector: healthcare}
+    - {symbol: AMGN, name: Amgen, sector: healthcare}
+    - {symbol: DHR, name: Danaher, sector: healthcare}
+    - {symbol: BMY, name: Bristol-Myers Squibb, sector: healthcare}
+    - {symbol: GILD, name: Gilead Sciences, sector: healthcare}
+    # finance
+    - {symbol: JPM, name: JPMorgan Chase, sector: financials}
+    - {symbol: BAC, name: Bank of America, sector: financials}
+    - {symbol: WFC, name: Wells Fargo, sector: financials}
+    - {symbol: GS, name: Goldman Sachs, sector: financials}
+    - {symbol: MS, name: Morgan Stanley, sector: financials}
+    - {symbol: C, name: Citigroup, sector: financials}
+    - {symbol: BLK, name: BlackRock, sector: financials}
+    - {symbol: AXP, name: American Express, sector: financials}
+    - {symbol: SCHW, name: Charles Schwab, sector: financials}
+    - {symbol: V, name: Visa, sector: financials}
+    - {symbol: MA, name: Mastercard, sector: financials}
+    - {symbol: BRK-B, name: Berkshire Hathaway B, sector: financials}
+    # průmysl
+    - {symbol: CAT, name: Caterpillar, sector: industrials}
+    - {symbol: HON, name: Honeywell, sector: industrials}
+    - {symbol: UNP, name: Union Pacific, sector: industrials}
+    - {symbol: UPS, name: United Parcel Service, sector: industrials}
+    - {symbol: BA, name: Boeing, sector: industrials}
+    - {symbol: GE, name: GE Aerospace, sector: industrials}
+    - {symbol: RTX, name: RTX, sector: industrials}
+    - {symbol: LMT, name: Lockheed Martin, sector: industrials}
+    - {symbol: DE, name: Deere & Company, sector: industrials}
+    - {symbol: MMM, name: 3M, sector: industrials}
+    # energie
+    - {symbol: XOM, name: Exxon Mobil, sector: energy}
+    - {symbol: CVX, name: Chevron, sector: energy}
+    - {symbol: COP, name: ConocoPhillips, sector: energy}
+    - {symbol: SLB, name: SLB, sector: energy}
+    # materiály
+    - {symbol: LIN, name: Linde, sector: materials}
+    - {symbol: FCX, name: Freeport-McMoRan, sector: materials}
+    - {symbol: NEM, name: Newmont, sector: materials}
+    # síťová odvětví
+    - {symbol: NEE, name: NextEra Energy, sector: utilities}
+    - {symbol: DUK, name: Duke Energy, sector: utilities}
+    - {symbol: SO, name: Southern Company, sector: utilities}
+    # nemovitosti
+    - {symbol: AMT, name: American Tower, sector: real_estate}
+    - {symbol: PLD, name: Prologis, sector: real_estate}
+
+european_equities:
+  role: alpha
+  items:
+    # Německo
+    - {symbol: SAP.DE, name: SAP, sector: technology, currency: EUR}
+    - {symbol: SIE.DE, name: Siemens, sector: industrials, currency: EUR}
+    - {symbol: ALV.DE, name: Allianz, sector: financials, currency: EUR}
+    - {symbol: DTE.DE, name: Deutsche Telekom, sector: communication, currency: EUR}
+    - {symbol: MUV2.DE, name: Munich Re, sector: financials, currency: EUR}
+    - {symbol: BAS.DE, name: BASF, sector: materials, currency: EUR}
+    - {symbol: BMW.DE, name: BMW, sector: consumer_discretionary, currency: EUR}
+    - {symbol: MBG.DE, name: Mercedes-Benz Group, sector: consumer_discretionary, currency: EUR}
+    - {symbol: IFX.DE, name: Infineon, sector: technology, currency: EUR}
+    - {symbol: RHM.DE, name: Rheinmetall, sector: industrials, currency: EUR}
+    # Francie
+    - {symbol: MC.PA, name: LVMH, sector: consumer_discretionary, currency: EUR}
+    - {symbol: OR.PA, name: L'Oreal, sector: consumer_staples, currency: EUR}
+    - {symbol: TTE.PA, name: TotalEnergies, sector: energy, currency: EUR}
+    - {symbol: SAN.PA, name: Sanofi, sector: healthcare, currency: EUR}
+    - {symbol: AIR.PA, name: Airbus, sector: industrials, currency: EUR}
+    - {symbol: SU.PA, name: Schneider Electric, sector: industrials, currency: EUR}
+    - {symbol: AI.PA, name: Air Liquide, sector: materials, currency: EUR}
+    - {symbol: BNP.PA, name: BNP Paribas, sector: financials, currency: EUR}
+    - {symbol: CS.PA, name: AXA, sector: financials, currency: EUR}
+    - {symbol: SAF.PA, name: Safran, sector: industrials, currency: EUR}
+    - {symbol: EL.PA, name: EssilorLuxottica, sector: healthcare, currency: EUR}
+    # Nizozemsko
+    - {symbol: ASML.AS, name: ASML Holding, sector: technology, currency: EUR}
+    - {symbol: INGA.AS, name: ING Groep, sector: financials, currency: EUR}
+    # Španělsko a Itálie
+    - {symbol: SAN.MC, name: Banco Santander, sector: financials, currency: EUR}
+    - {symbol: IBE.MC, name: Iberdrola, sector: utilities, currency: EUR}
+    - {symbol: ITX.MC, name: Inditex, sector: consumer_discretionary, currency: EUR}
+    - {symbol: ENEL.MI, name: Enel, sector: utilities, currency: EUR}
+    - {symbol: ISP.MI, name: Intesa Sanpaolo, sector: financials, currency: EUR}
+    - {symbol: UCG.MI, name: UniCredit, sector: financials, currency: EUR}
+    # Švýcarsko
+    - {symbol: NESN.SW, name: Nestle, sector: consumer_staples, currency: CHF}
+    - {symbol: NOVN.SW, name: Novartis, sector: healthcare, currency: CHF}
+    - {symbol: ROG.SW, name: Roche, sector: healthcare, currency: CHF}
+    - {symbol: ABBN.SW, name: ABB, sector: industrials, currency: CHF}
+    - {symbol: UBSG.SW, name: UBS Group, sector: financials, currency: CHF}
+    - {symbol: ZURN.SW, name: Zurich Insurance, sector: financials, currency: CHF}
+    # Dánsko
+    - {symbol: NOVO-B.CO, name: Novo Nordisk B, sector: healthcare, currency: DKK}
+    # Velká Británie (ceny v pencích)
+    - {symbol: AZN.L, name: AstraZeneca, sector: healthcare, currency: GBP, price_unit: GBp}
+    - {symbol: SHEL.L, name: Shell, sector: energy, currency: GBP, price_unit: GBp}
+    - {symbol: HSBA.L, name: HSBC Holdings, sector: financials, currency: GBP, price_unit: GBp}
+    - {symbol: ULVR.L, name: Unilever, sector: consumer_staples, currency: GBP, price_unit: GBp}
+    - {symbol: BP.L, name: BP, sector: energy, currency: GBP, price_unit: GBp}
+    - {symbol: RIO.L, name: Rio Tinto, sector: materials, currency: GBP, price_unit: GBp}
+    - {symbol: GSK.L, name: GSK, sector: healthcare, currency: GBP, price_unit: GBp}
+    - {symbol: DGE.L, name: Diageo, sector: consumer_staples, currency: GBP, price_unit: GBp}
+
+# Obchodovatelné produkty na komodity. Konkrétní produkt, burzu a měnu
+# vybrat až podle nabídky brokera, likvidity a nákladů. Vyžadovat produkt
+# určený evropským drobným investorům (se sdělením klíčových informací).
+commodity_products:
+  role: commodity
+  items:
+    - {commodity: gold, name: fyzicky kryté zlato, symbol: null}
+    - {commodity: silver, name: fyzicky kryté stříbro, symbol: null}
+    - {commodity: brent_oil, name: ropa Brent, symbol: null}
+    - {commodity: natural_gas, name: zemní plyn, symbol: null}
+    - {commodity: copper, name: měď, symbol: null}
+    - {commodity: agriculture, name: koš zemědělských komodit, symbol: null}
+    - {commodity: broad, name: široký komoditní koš, symbol: null}
+
+# Ceny kontraktů jako vstup pro signály. Neobchodují se.
+commodity_signals:
+  role: signal
+  currency: USD
+  items:
+    - {symbol: "GC=F", name: zlato, commodity: gold}
+    - {symbol: "SI=F", name: stříbro, commodity: silver}
+    - {symbol: "CL=F", name: ropa WTI, commodity: wti_oil}
+    - {symbol: "BZ=F", name: ropa Brent, commodity: brent_oil}
+    - {symbol: "NG=F", name: zemní plyn, commodity: natural_gas}
+    - {symbol: "HG=F", name: měď, commodity: copper}
+    - {symbol: "ZC=F", name: kukuřice, commodity: agriculture}
+    - {symbol: "ZW=F", name: pšenice, commodity: agriculture}
+
+# Pasivní jádro. Konkrétní fondy vybírá majitel, zde jen typy.
+core:
+  role: core
+  items:
+    - {name: světový akciový fond (evropský, akumulační), symbol: null}
+    - {name: globální dluhopisový fond zajištěný do EUR nebo CZK, symbol: null}
